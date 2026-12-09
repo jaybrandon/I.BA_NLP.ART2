@@ -12,6 +12,7 @@ def fit(
     train_loader: DataLoader,
     val_loader: DataLoader,
     optimizer: torch.optim.Optimizer,
+    scheduler: torch.optim.lr_scheduler.LRScheduler | None,
     loss_fn,
     epochs: int,
     early_stopping: int,
@@ -25,7 +26,7 @@ def fit(
 
     for i in trange(epochs, desc="epochs"):
         train_loss, train_accuracy = train(
-            train_loader, model, loss_fn, optimizer, device
+            train_loader, model, loss_fn, optimizer, scheduler, log_fn, device
         )
 
         val_loss, val_accuracy = evaluate(val_loader, model, loss_fn, device)
@@ -68,7 +69,7 @@ def to_device(x, device):
     return x
 
 
-def train(dataloader, model, loss_fn, optimizer, device):
+def train(dataloader, model, loss_fn, optimizer, scheduler, log_fn, device):
     size = len(dataloader.dataset)
     num_batches = len(dataloader)
     optimizer.zero_grad()
@@ -86,7 +87,10 @@ def train(dataloader, model, loss_fn, optimizer, device):
         loss = loss_fn(pred, y)
 
         loss.backward()
+        log_fn({"lr": optimizer.param_groups[0]["lr"]})
         optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
         optimizer.zero_grad()
 
         train_loss += loss.item()
