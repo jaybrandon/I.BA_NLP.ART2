@@ -38,3 +38,10 @@ def get_device() -> str:
     if torch.accelerator.is_available():
         return torch.accelerator.current_accelerator().type
     return "cpu"
+
+
+def get_amp_dtype(device: str) -> torch.dtype | None:
+    """Mixed-precision dtype for ``device``: bf16 if supported, else fp16, None on CPU."""
+    if device != "cuda":
+        return None
+    return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16

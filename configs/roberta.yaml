@@ -1,0 +1,11 @@
+model_name: "FacebookAI/roberta-base"
+pretrained: true
+input_format: "chronological"
+epochs: 10
+patience: 3
+batch_size: 32
+learning_rate: 2.0e-5
+head_lr_factor: 1.0
+weight_decay: 0.01
+warmup_ratio: 0.1
+seed: 42

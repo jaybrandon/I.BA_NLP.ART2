@@ -12,9 +12,11 @@ dependencies = [
     "numpy>=2.5.5",
     "polars>=2.2.0",
     "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
     "torch>=2.15.0",
     "tqdm>=4.70.1",
+    "transformers>=5.27.0",
     "wandb>=0.31.3",
 ]
 

@@ -1,0 +1,9 @@
+method: grid
+metric:
+  name: val_accuracy
+  goal: maximize
+parameters:
+  learning_rate:
+    values: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+  input_format:
+    values: ["chronological", "observations_first"]
