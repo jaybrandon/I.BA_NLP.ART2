@@ -95,6 +95,8 @@ def main():
                 },
             ],
             lr=config.learning_rate,
+            betas=(0.9, config.adam_beta2),
+            eps=config.adam_eps,
             weight_decay=config.weight_decay,
         )
 

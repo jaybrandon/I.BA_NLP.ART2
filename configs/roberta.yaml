@@ -6,6 +6,8 @@ patience: 3
 batch_size: 32
 learning_rate: 2.0e-5
 head_lr_factor: 1.0
-weight_decay: 0.01
-warmup_ratio: 0.1
+weight_decay: 0.1
+adam_beta2: 0.98
+adam_eps: 1.0e-6
+warmup_ratio: 0.06
 seed: 42
