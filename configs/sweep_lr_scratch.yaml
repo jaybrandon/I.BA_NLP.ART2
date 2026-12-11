@@ -4,4 +4,4 @@ metric:
   goal: maximize
 parameters:
   learning_rate:
-    values: [3.0e-5, 1.0e-4, 3.0e-4]
+    values: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3]
