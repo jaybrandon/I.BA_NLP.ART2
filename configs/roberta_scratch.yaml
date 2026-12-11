@@ -4,7 +4,7 @@ input_format: "chronological"
 epochs: 30
 patience: 5
 batch_size: 32
-learning_rate: 1.0e-4
+learning_rate: 1.0e-5
 head_lr_factor: 1.0
 weight_decay: 0.1
 adam_beta2: 0.98
