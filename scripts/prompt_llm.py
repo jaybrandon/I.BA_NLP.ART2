@@ -76,6 +76,9 @@ def evaluate(run: wandb.Run, split: str):
         extra |= {k: out[k] for k in ("thinking_tokens", "truncated", "thoughts")}
 
     log_predictions(run, out["preds"], data, prefix, extra)
+    if split == "validation":
+        # same key as the early-stopped RoBERTa runs, so all runs sort together
+        run.summary["best_val_accuracy"] = run.summary["val_accuracy"]
 
     print(f"{prefix}_accuracy: {run.summary[f'{prefix}_accuracy']:.2f}")
 
