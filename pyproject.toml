@@ -14,12 +14,19 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
-    "torch>=2.15.0",
+    "torch>=2.14.1",
     "tqdm>=4.70.1",
     "transformers>=5.27.0",
     "wandb>=0.31.3",
 ]
 
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
