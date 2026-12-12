@@ -8,7 +8,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 import wandb
 from art.data import get_dataset
-from art.evaluation import log_predictions
+from art.evaluation import COLUMNS, log_predictions
 from art.prompting import predict
 from art.util import get_device, get_env, set_seeds
 
@@ -66,6 +66,9 @@ def evaluate(run: wandb.Run, split: str):
     )
 
     prefix = "val" if split == "validation" else split
+    if shots:
+        rows = [[shot[c] for c in COLUMNS] for shot in shots]
+        run.log({"few_shot_examples": wandb.Table(columns=COLUMNS, data=rows)})
 
     run.summary[f"{prefix}_answer_mass"] = mean(out["answer_mass"])
 
