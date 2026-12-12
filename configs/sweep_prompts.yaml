@@ -1,0 +1,9 @@
+method: grid
+metric:
+  name: val_accuracy
+  goal: maximize
+parameters:
+  prompt:
+    values: ["basic", "abductive"]
+  few_shot:
+    values: [0, 1, 5, 10, 15]

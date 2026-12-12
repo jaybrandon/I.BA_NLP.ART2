@@ -1,0 +1,14 @@
+model_name: "Qwen/Qwen3.5-9B"
+thinking: true
+prompt: "basic"
+few_shot: 0
+batch_size: 32
+seed: 42
+generate:
+  max_new_tokens: 2048
+  do_sample: true
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  repetition_penalty: 1.0

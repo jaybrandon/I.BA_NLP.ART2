@@ -5,6 +5,7 @@ model picks the more plausible of two hypotheses.
 
 - Dataset: [`amarfurt/art-nlp-hs26`](https://huggingface.co/datasets/amarfurt/art-nlp-hs26) (Hugging Face)
 - Models: [`FacebookAI/roberta-base`](https://huggingface.co/FacebookAI/roberta-base), finetuned from pretrained weights and trained from a random initialization with the same config
+- LLM: [`Qwen/Qwen3.5-9B`](https://huggingface.co/Qwen/Qwen3.5-9B), prompted without finetuning (instruct and reasoning mode)
 - Tracking: Weights & Biases
 
 ## Setup
@@ -80,6 +81,29 @@ uv run scripts/evaluate_transformer.py --run-id <run_id>
 uv run scripts/evaluate_transformer.py --checkpoint models/checkpoints/<name>-<run_id>.pt
 ```
 
+### Prompt the LLM
+
+Runs Qwen3.5-9B on the validation split and logs `val_accuracy`, a confusion
+matrix and a table of all predictions. The model needs about 20 GB of GPU memory
+(bf16).
+
+```sh
+uv run scripts/prompt_llm.py --config configs/qwen_instruct.yaml               # no thinking
+uv run scripts/prompt_llm.py --config configs/qwen_reasoning.yaml              # thinking
+uv run scripts/prompt_llm.py --config configs/qwen_instruct.yaml --sweep configs/sweep_prompts.yaml --count 4
+uv run scripts/prompt_llm.py --config configs/qwen_reasoning.yaml --limit 32   # smoke test on 32 examples
+uv run scripts/prompt_llm.py --run-id <run_id>                                 # test split, once per final prompt
+```
+
+`prompt` selects a system prompt from `PROMPTS` in
+[src/art/prompting.py](src/art/prompting.py); `few_shot` adds k examples from
+the train split as earlier chat turns. The answer is the more likely of the
+tokens `1` and `2` at the answer position, so every example gets a valid
+prediction. In reasoning mode the model first generates its thinking (sampled,
+up to `generate.max_new_tokens`), which is then closed with `</think>` before the
+answer is scored. `answer_mass` (p(`1`) + p(`2`) over the full vocabulary) shows
+how much probability the model puts on the two answers.
+
 ### Tests
 
 ```sh
@@ -90,7 +114,7 @@ uv run pytest
 
 ```
 configs/     training and sweep configs (YAML)
-scripts/     train / evaluate entry points
-src/art/     package: data loading and tokenization, models, training loop, evaluation
-tests/       tests for input formatting and batching
+scripts/     train / evaluate / prompt entry points
+src/art/     package: data loading and tokenization, models, training loop, prompting, evaluation
+tests/       tests for input formatting, batching and prompts
 ```
