@@ -1,6 +1,6 @@
 model_name: "Qwen/Qwen3.5-9B"
 thinking: false
-prompt: "basic"
-few_shot: 0
+prompt: "abductive"
+few_shot: 10
 batch_size: 8
 seed: 42
