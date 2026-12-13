@@ -92,6 +92,7 @@ uv run scripts/prompt_llm.py --config configs/qwen_instruct.yaml               #
 uv run scripts/prompt_llm.py --config configs/qwen_reasoning.yaml              # thinking
 uv run scripts/prompt_llm.py --config configs/qwen_instruct.yaml --sweep configs/sweep_prompts.yaml --count 4
 uv run scripts/prompt_llm.py --config configs/qwen_reasoning.yaml --limit 32   # smoke test on 32 examples
+uv run scripts/prompt_llm.py --config configs/qwen_reasoning.yaml --sweep-id <sweep_id>  # extra agent for an existing sweep, e.g. on another GPU
 uv run scripts/prompt_llm.py --run-id <run_id>                                 # test split, once per final prompt
 ```
 

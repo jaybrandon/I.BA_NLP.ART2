@@ -1,0 +1,9 @@
+method: grid
+metric:
+  name: val_accuracy
+  goal: maximize
+parameters:
+  few_shot:
+    values: [0, 10]
+  seed:
+    values: [1, 2, 3, 4]

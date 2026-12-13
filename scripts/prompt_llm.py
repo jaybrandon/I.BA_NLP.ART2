@@ -16,12 +16,13 @@ parser = argparse.ArgumentParser()
 target = parser.add_mutually_exclusive_group(required=True)
 target.add_argument("--config", type=Path, help="new run on the validation split")
 target.add_argument("--run-id", help="evaluate an existing run on the test split")
-parser.add_argument("--sweep", type=Path)
+parser.add_argument("--sweep", type=Path, help="create a sweep and run an agent")
+parser.add_argument("--sweep-id", help="run an agent for an existing sweep")
 parser.add_argument("--count", type=int, default=20)
 parser.add_argument("--limit", type=int, help="only use the first N examples")
 args = parser.parse_args()
-if args.sweep and not args.config:
-    parser.error("--sweep requires --config")
+if (args.sweep or args.sweep_id) and not args.config:
+    parser.error("--sweep and --sweep-id require --config")
 
 load_dotenv()
 entity, project = get_env("WANDB_ENTITY"), get_env("WANDB_PROJECT")
@@ -102,10 +103,11 @@ if args.run_id:
     with test_run:
         evaluate(test_run, "test")
         print(f"Logged test results to {test_run.url}")
-elif args.sweep:
-    sweep_cfg = yaml.safe_load(args.sweep.open())
-    sweep_cfg["name"] = args.config.stem
-    sweep_id = wandb.sweep(sweep_cfg, entity=entity, project=project)
-    wandb.agent(sweep_id, function=main, count=args.count)
+elif args.sweep or args.sweep_id:
+    if args.sweep:
+        sweep_cfg = yaml.safe_load(args.sweep.open())
+        sweep_cfg["name"] = args.config.stem
+        args.sweep_id = wandb.sweep(sweep_cfg, entity=entity, project=project)
+    wandb.agent(args.sweep_id, main, entity=entity, project=project, count=args.count)
 else:
     main()
