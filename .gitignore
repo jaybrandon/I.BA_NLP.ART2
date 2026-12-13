@@ -227,3 +227,6 @@ CLAUDE.md
 docs/context.md
 docs/context/
 docs/slides/
+
+# W&B artifact downloads (prediction tables)
+artifacts/
