@@ -23,7 +23,6 @@ def fit(
 
     best_metrics = {"val_accuracy": -np.inf, "val_loss": np.inf}
     patience = early_stopping
-    scaler = torch.amp.GradScaler(device, enabled=amp_dtype == torch.float16)
 
     for i in trange(epochs, desc="epochs"):
         train_loss, train_accuracy = train(
@@ -31,7 +30,6 @@ def fit(
             model,
             optimizer,
             scheduler,
-            scaler,
             log_fn,
             device,
             amp_dtype,
@@ -77,7 +75,7 @@ def to_device(x, device):
     return x
 
 
-def train(dataloader, model, optimizer, scheduler, scaler, log_fn, device, amp_dtype):
+def train(dataloader, model, optimizer, scheduler, log_fn, device, amp_dtype):
     size = len(dataloader.dataset)
     num_batches = len(dataloader)
     optimizer.zero_grad()
@@ -94,10 +92,9 @@ def train(dataloader, model, optimizer, scheduler, scaler, log_fn, device, amp_d
         with torch.autocast(device, dtype=amp_dtype, enabled=amp_dtype is not None):
             out = model(**batch)
 
-        scaler.scale(out.loss).backward()
+        out.loss.backward()
         log_fn({"lr": optimizer.param_groups[0]["lr"]})
-        scaler.step(optimizer)
-        scaler.update()
+        optimizer.step()
         if scheduler is not None:
             scheduler.step()
         optimizer.zero_grad()

@@ -29,8 +29,8 @@ WANDB_PROJECT=...    # W&B project name
 
 Log in to W&B once with `uv run wandb login` (or set `WANDB_API_KEY`).
 
-Training uses mixed precision on CUDA: bf16 where supported (Ampere and newer),
-otherwise fp16 with gradient scaling.
+Training uses bf16 mixed precision (autocast) on CUDA. bf16 has the exponent
+range of fp32, so no gradient scaling is needed.
 
 ## Usage
 
