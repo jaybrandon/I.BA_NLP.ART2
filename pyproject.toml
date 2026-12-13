@@ -1,7 +1,7 @@
 [project]
 name = "art"
 version = "0.1.0"
-description = "Add your description here"
+description = "Abductive commonsense reasoning (ART) with a randomly initialized and a finetuned RoBERTa and a prompted LLM (HSLU NLP HS26, Project 2)"
 readme = "README.md"
 authors = [
     { name = "jaybrandon", email = "jaybrandon@outlook.com" }
